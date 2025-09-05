@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablero Kanban - Proyecto Veterinaria</title>
+    <style>
+        :root {
+            --backlog-color: #e2e2e2;
+            --todo-color: #ffd8b1;
+            --progress-color: #b3e5fc;
+            --review-color: #fff9c4;
+            --done-color: #c8e6c9;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .header h2 {
+            color: #3498db;
+            margin-top: 0;
+        }
+        
+        .filters {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .filters input {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .board {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+        
+        .column {
+            flex: 1;
+            min-width: 250px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .column-header {
+            padding: 15px;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .backlog .column-header { background-color: var(--backlog-color); color: #333; }
+        .todo .column-header { background-color: var(--todo-color); color: #333; }
+        .progress .column-header { background-color: var(--progress-color); color: #333; }
+        .review .column-header { background-color: var(--review-color); color: #333; }
+        .done .column-header { background-color: var(--done-color); color: #333; }
+        
+        .column-count {
+            background-color: rgba(0,0,0,0.15);
+            padding: 3px 8px;
+            border-radius: 12px;
+            float: right;
+        }
+        
+        .tasks {
+            padding: 15px;
+            min-height: 400px;
+        }
+        
+        .task {
+            background-color: white;
+            margin-bottom: 12px;
+            padding: 12px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            cursor: move;
+        }
+        
+        .task-id {
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .task-title {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .task-date {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .task-sprint {
+            display: inline-block;
+            background-color: #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #eee;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #4CAF50;
+        }
+        
+        .add-task {
+            color: #7f8c8d;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+        }
+        
+        .add-task:hover {
+            background-color: #eee;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Proyecto Veterinaria</h1>
+        <h2>Tablero Kanban</h2>
+    </div>
+    
+    <div class="filters">
+        <input type="text" placeholder="Buscar tablero...">
+    </div>
+    
+    <div class="board">
+        <!-- Columna Backlog -->
+        <div class="column backlog">
+            <div class="column-header">
+                Backlog
+                <span class="column-count">2</span>
+            </div>
+            <div class="tasks">
+                <div class="task">
+                    <div class="task-id">HU006</div>
+                    <div class="task-title">Gestionar inventario de medicamentos</div>
+                    <div class="task-date">Por asignar</div>
+                    <div class="task-sprint">Por planificar</div>
+                </div>
+                <div class="task">
+                    <div class="task-id">HU007</div>
+                    <div class="task-title">Generar reportes de atención</div>
+                    <div class="task-date">Por asignar</div>
+                    <div class="task-sprint">Por planificar</div>
+                </div>
+            </div>
+            <div class="add-task">+ Añadir tarea</div>
+        </div>
+        
+        <!-- Columna Por Hacer -->
+        <div class="column todo">
+            <div class="column-header">
+                Por Hacer
+                <span class="column-count">1</span>
+            </div>
+            <div class="tasks">
+                <div class="task">
+                    <div class="task-id">HU005</div>
+                    <div class="task-title">Modificar datos del dueño</div>
+                    <div class="task-date">10 sept 2025</div>
+                    <div class="task-sprint">SCRUM-10</div>
+                </div>
+            </div>
+            <div class="add-task">+ Añadir tarea</div>
+        </div>
+        
+        <!-- Columna En Progreso -->
+        <div class="column progress">
+            <div class="column-header">
+                En Progreso
+                <span class="column-count">2</span>
+            </div>
+            <div class="tasks">
+                <div class="task">
+                    <div class="task-id">HU002</div>
+                    <div class="task-title">Agendar Hora de Atención</div>
+                    <div class="task-date">9 sept 2025</div>
+                    <div class="task-sprint">SCRUM-6</div>
+                </div>
+                <div class="task">
+                    <div class="task-id">HU003</div>
+                    <div class="task-title">Registrar un diagnóstico</div>
+                    <div class="task-date">9 sept 2025</div>
+                    <div class="task-sprint">SCRUM-8</div>
+                </div>
+            </div>
+            <div class="add-task">+ Añadir tarea</div>
+        </div>
+        
+        <!-- Columna Revisión -->
+        <div class="column review">
+            <div class="column-header">
+                Revisión
+                <span class="column-count">1</span>
+            </div>
+            <div class="tasks">
+                <div class="task">
+                    <div class="task-id">HU004</div>
+                    <div class="task-title">Emitir una receta médica</div>
+                    <div class="task-date">9 sept 2025</div>
+                    <div class="task-sprint">SCRUM-9</div>
+                </div>
+            </div>
+            <div class="add-task">+ Añadir tarea</div>
+        </div>
+        
+        <!-- Columna Hecho -->
+        <div class="column done">
+            <div class="column-header">
+                Hecho
+                <span class="column-count">1</span>
+            </div>
+            <div class="tasks">
+                <div class="task">
+                    <div class="task-id">HU001</div>
+                    <div class="task-title">Crear fichas veterinarias para registrar nuevas mascotas y dueños</div>
+                    <div class="task-date">4 sept 2025</div>
+                    <div class="task-sprint">SCRUM-5</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="add-task">+ Añadir tarea</div>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad básica de drag and drop
+        document.addEventListener('DOMContentLoaded', function() {
+            const tasks = document.querySelectorAll('.task');
+            const columns = document.querySelectorAll('.tasks');
+            
+            tasks.forEach(task => {
+                task.setAttribute('draggable', 'true');
+                
+                task.addEventListener('dragstart', () => {
+                    task.classList.add('dragging');
+                });
+                
+                task.addEventListener('dragend', () => {
+                    task.classList.remove('dragging');
+                });
+            });
+            
+            columns.forEach(column => {
+                column.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    const draggingTask = document.querySelector('.dragging');
+                    column.appendChild(draggingTask);
+                    updateColumnCounts();
+                });
+            });
+            
+            function updateColumnCounts() {
+                document.querySelectorAll('.column').forEach(column => {
+                    const count = column.querySelectorAll('.task').length;
+                    column.querySelector('.column-count').textContent = count;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
